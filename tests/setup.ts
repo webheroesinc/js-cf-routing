@@ -1,6 +1,6 @@
 /// <reference types="@cloudflare/workers-types" />
 
-import { Miniflare } from 'miniflare';
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 
 // Resolve paths relative to this file without Node's path/url modules, whose types
 // would clash with the Workers types the tests are checked against
@@ -16,15 +16,17 @@ export interface WorkerFixture {
 }
 
 export async function setupWorkerRouter(): Promise<WorkerFixture> {
-    const mf = new Miniflare({
-        modules: true,
-        compatibilityDate: '2024-01-01',
-        scriptPath: resolve('fixtures/dist/worker-router-test.js'),
-        bindings: {
-            LOG_LEVEL: 'fatal',
-        },
-        modulesRoot: resolve('..'),
-    });
+    const mf = new Miniflare(
+        convertV4MiniflareOptions({
+            modules: true,
+            compatibilityDate: '2024-01-01',
+            scriptPath: resolve('fixtures/dist/worker-router-test.js'),
+            bindings: {
+                LOG_LEVEL: 'fatal',
+            },
+            modulesRoot: resolve('..'),
+        })
+    );
 
     return {
         mf,
@@ -44,18 +46,20 @@ export interface DurableObjectFixture {
 }
 
 export async function setupDurableObjectRouter(): Promise<DurableObjectFixture> {
-    const mf = new Miniflare({
-        modules: true,
-        compatibilityDate: '2024-01-01',
-        scriptPath: resolve('fixtures/dist/durable-object-router-test.js'),
-        bindings: {
-            LOG_LEVEL: 'fatal',
-        },
-        durableObjects: {
-            COUNTER: 'Counter',
-        },
-        modulesRoot: resolve('..'),
-    });
+    const mf = new Miniflare(
+        convertV4MiniflareOptions({
+            modules: true,
+            compatibilityDate: '2024-01-01',
+            scriptPath: resolve('fixtures/dist/durable-object-router-test.js'),
+            bindings: {
+                LOG_LEVEL: 'fatal',
+            },
+            durableObjects: {
+                COUNTER: 'Counter',
+            },
+            modulesRoot: resolve('..'),
+        })
+    );
 
     const COUNTER = (await mf.getDurableObjectNamespace(
         'COUNTER'

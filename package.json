@@ -58,7 +58,7 @@
     "@cloudflare/workers-types": "^5.20261117.1",
     "@vitest/coverage-v8": "^5.1.1",
     "esbuild": "^0.28.2",
-    "miniflare": "^4.20260730.0",
+    "miniflare": "^5.20261208.1",
     "prettier": "^3.6.2",
     "typedoc": "^0.28.14",
     "typescript": "^6.0.3",
